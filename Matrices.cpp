@@ -100,4 +100,11 @@ namespace Matrices
         }
         return os;
     }
+    RotationMatrix::RotationMatrix(double theta) : Matrix(2, 2)
+    {
+        a(0, 0) = cos(theta);
+        a(1, 0) = -1 * sin(theta);
+        a(0, 1) = sin(theta);
+        a(1, 1) = cos(theta);
+    }
 }
