@@ -100,6 +100,22 @@ namespace Matrices
         }
         return os;
     }
+    TranslationMatrix::TranslationMatrix(double xShift, double yShift, int nCols)
+        : Matrix(2, nCols)
+    {
+        for (int i = 0; i < nCols; i++)
+        {
+            a.at(i).at(0) += xShift;
+            a.at(i).at(1) += yShift;
+        }
+    }
+    ScalingMatrix::ScalingMatrix(double scale) : Matrix(2, 2)
+    {
+        a.at(0).at(0) = scale;
+        a.at(1).at(0) = 0;
+        a.at(0).at(1) = 0;
+        a.at(1).at(1) = scale;
+    }
     RotationMatrix::RotationMatrix(double theta) : Matrix(2, 2)
     {
         a.at(0).at(0) = cos(theta);
