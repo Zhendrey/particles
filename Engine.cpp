@@ -58,7 +58,7 @@ void Engine::input()
 
 void Engine::update(float dtAsSeconds)
 {
-	for (auto p = m_particles.begin(); p != m_particles.end())
+	for (auto p = m_particles.begin(); p != m_particles.end();)
 	{
 		if (p->getTTL() > 0)
 		{
