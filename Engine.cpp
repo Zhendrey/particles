@@ -23,7 +23,7 @@ void Engine::run()
 			double dtSeconds = dt.asSeconds();
 
 			input();
-			update();
+			update(float dtAsSeconds);
 			draw();
 		}
 }
