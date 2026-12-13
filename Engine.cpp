@@ -72,7 +72,7 @@ void Engine::update(float dtAsSeconds)
 	}
 }
 
-Engine::draw()
+void Engine::draw()
 {
 	m_Window.clear();
 	for (Particle& p : m_particles)
