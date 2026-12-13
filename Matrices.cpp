@@ -119,8 +119,8 @@ namespace Matrices
     RotationMatrix::RotationMatrix(double theta) : Matrix(2, 2)
     {
         a.at(0).at(0) = cos(theta);
-        a.at(1).at(0) = -1 * sin(theta);
-        a.at(0).at(1) = sin(theta);
+        a.at(0).at(1) = -1 * sin(theta);
+        a.at(1).at(0) = sin(theta);
         a.at(1).at(1) = cos(theta);
     }
 }
