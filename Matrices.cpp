@@ -105,8 +105,8 @@ namespace Matrices
     {
         for (int i = 0; i < nCols; i++)
         {
-            a.at(i).at(0) += xShift;
-            a.at(i).at(1) += yShift;
+            a.at(0).at(i) += xShift;
+            a.at(1).at(i) += yShift;
         }
     }
     ScalingMatrix::ScalingMatrix(double scale) : Matrix(2, 2)
