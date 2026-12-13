@@ -53,6 +53,12 @@ void Engine::input()
 						m_particles.emplace_back(m_Window, numPoints, mousePosition);
 					}
 			}
+			if (event.type == Event::MouseMoved)
+			{
+    			Vector2i mousePosition(event.mouseMove.x, event.mouseMove.y);
+    			int numPoints = 25 + rand() % 26;
+			    m_particles.emplace_back(m_Window, numPoints, mousePosition);
+			}
 		}
 }
 
