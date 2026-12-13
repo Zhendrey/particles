@@ -185,25 +185,23 @@ void Particle::unitTests()
 
 
 //defining actual functions of the Particle class (the functions are untested)
-Particle::draw(RenderTarget& target, RenderStates states) const
+void Particle::draw(RenderTarget& target, RenderStates states) const
 {
     VertexArray lines(TriangleFan, m_numPoints + 1);
-    double centerX = target.mapCoordsToPixel(m_centerCoordinate.at(0), m_CartesianPlane);
-    double centerY = target.mapCoordsToPixel(m_centerCoordinate.at(1), m_CartesianPlane);
-    Vector2f center(centerX, centerY);
+    Vector2f center(target.mapCoordsToPixel(m_centerCoordinate, m_CartesianPlane));
     lines[0].position = center;
-    lines[0].color = m_color;
+    lines[0].color = m_color1;
     for (int j = 1; j <= m_numPoints; j++)
     {
-        double m_A_x = target.mapCoordsToPixel(m_A(0, j - 1), m_CartesianPlane);
-        double m_A_y = target.mapCoordsToPixel(m_A(1, j - 1), m_CartesianPlane);
-        lines[j].position = Vector2f(float(m_A_x), float(m_A_y));
-        lines[j].color = m_Color2;
+        Vector2f p(m_A(0, j-1), m_A(1, j-1));
+        Vector2i res = target.mapCoordsToPixel(p, m_CartesianPlane);
+        lines[j].position = Vector2f(res.x, res.y);
+        lines[j].color = m_color2;
     }
     target.draw(lines);
 }
 
-Particle::update(float dt)
+void Particle::update(float dt)
 {
     m_ttl -= dt;
     rotate(dt * m_radiansPerSec);
@@ -215,7 +213,7 @@ Particle::update(float dt)
     translate(dx, dy);
 }
 
-Particle::rotate(double theta)
+void Particle::rotate(double theta)
 {
     Vector2f temp = m_centerCoordinate;
     translate((m_centerCoordinate.x * -1), (m_centerCoordinate.y * -1));
