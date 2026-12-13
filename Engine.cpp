@@ -2,7 +2,7 @@
 
 Engine::Engine()
 {
-	//m_Window.create(VideoMode::getDesktopMode());
+	m_Window.create(VideoMode::getDesktopMode());
 }
 
 Engine::update(float dtAsSeconds)
