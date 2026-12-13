@@ -23,12 +23,12 @@ void Engine::run()
 			double dtSeconds = dt.asSeconds();
 
 			input();
-			update(float dtAsSeconds);
+			update(dtSeconds);
 			draw();
 		}
 }
 
-void Engine::input();
+void Engine::input()
 {
 	Event event;
 
@@ -56,7 +56,7 @@ void Engine::input();
 		}
 }
 
-Engine::update(float dtAsSeconds)
+void Engine::update(float dtAsSeconds)
 {
 	for (auto p = m_particles.begin(); p != m_particles.end())
 	{
