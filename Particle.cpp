@@ -1,6 +1,44 @@
 #include "Particle.h"
 
+Particle::Particle(RenderTarget& target, int numPoints, Vector2i mouseClickPosition) : m_A(2, numPoints)
+{
+	m_ttl = TTL;
+	m_numPoints = numPoints;
+	m_radiansPerSec(((float)rand() / (RAND_MAX)) * M_PI);
+		
+	m_cartesianPlane.setCenter(0,0);
+	m_cartesianPlane.setSize(target.getSize().x, (-1.0) * target.getSize().y);
 
+	m_centerCoordinate = target.mapPixelToCoords(mouseClickPosition, m_cartesianPlane);
+
+	m_vx = 100 + rand() % 201;
+	m_vy = 100 + rand() % 201;
+
+	if (rand() % 2 != 0)
+	{
+		m_vx *= -1;
+	}
+
+	m_Color1 = Color::White;
+	m_Color2 = Color(rand() % 256, rand() % 256, rand() % 256);
+
+	float theta = (float)rand() / RAND_MAX * (M_PI / 2.0);
+	float dTheta = 2.0 * M_PI / (numPoints - 1);
+
+	for(int j = 0; j < numPoints; j++)
+		{
+			float r, dx, dy;
+
+			r = rand() % 61 + 20;
+			dx = r * cos(theta);
+			dy = r * sin(theta);
+
+			m_A(0, j) = m_centerCoordinate.x + dx;
+			m_A(1, j) = m_centerCoordinate.y + dy;
+
+			theta += dTheta;
+		}
+}
 bool Particle::almostEqual(double a, double b, double eps)
 {
 	return fabs(a - b) < eps;
