@@ -208,7 +208,7 @@ void Particle::update(float dt)
     scale(SCALE);
     float dx, dy;
     dx = m_vx * dt;
-    m_vy = G * dt;
+    m_vy -= G * dt;
     dy = m_vy * dt;
     translate(dx, dy);
 }
