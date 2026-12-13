@@ -223,3 +223,20 @@ Particle::rotate(double theta)
     m_A = R * m_A;
     translate(temp.x, tempy);
 }
+
+void Particle::translate(double xShift, double yShift)
+{
+	TranslationMatrix T(xShift, yShift, m_A.getCols());
+	m_A = T + m_A;
+	m_centerCoordinate.x += xShift;
+	m_centerCoordinate.y += yShift;
+}
+
+void Particle::scale(double c)
+{
+	Vector2f temp = m_centerCoordinate;
+	translate(-m_centerCoordinate.x, -m_centerCoordinate.y);
+	ScalingMatrix S(c);
+	m_A = S * m_A;
+	translate(temp.x, temp.y);
+}
