@@ -3,7 +3,7 @@
 
 Engine::Engine()
 {
-	m_Window.create(VideoMode::getDesktopMode());
+	m_Window.create(VideoMode::getDesktopMode(), "Particles");
 }
 
 void Engine::run()
@@ -23,7 +23,7 @@ void Engine::run()
 			double dtSeconds = dt.asSeconds();
 
 			input();
-			update();
+			update(float dtAsSeconds);
 			draw();
 		}
 }
