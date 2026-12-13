@@ -3,7 +3,7 @@
 
 Engine::Engine()
 {
-	m_Window.create(VideoMode::getDesktopMode());
+	m_Window.create(VideoMode::getDesktopMode(), "Particles");
 }
 
 void Engine::run()
